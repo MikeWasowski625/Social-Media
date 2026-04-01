@@ -1,0 +1,80 @@
+{%load static%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!-- Character encoding for proper text rendering -->
+    <meta charset="UTF-8">
+
+    <!-- Ensures responsive design on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Website favicon (browser tab icon) -->
+    <link rel="icon" type="image/png" href="{% static 'images/YouChat.png' %}">
+    <link href="{% static 'favicon.png' %}" rel="icon" type="image/png">
+
+    <!-- Page title displayed in the browser tab -->
+    <title>Home</title>
+
+    <!-- Duplicate meta tags (can be removed to optimise performance) -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- =====================================
+         CSS IMPORTS
+         =====================================-->
+
+    <!-- Icon stylesheet (custom icon set) -->
+    <link rel="stylesheet" href="{% static 'assets/css/icons.css' %}">
+
+    <!-- UIkit framework (used for UI components like modals, dropdowns, etc.) -->
+    <link rel="stylesheet" href="{% static 'assets/css/uikit.css' %}">
+
+    <!-- Custom project styling -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
+    <!-- Tailwind CSS framework (utility-first styling) -->
+    <link rel="stylesheet" href="{% static 'assets/css/tailwind.css' %}">
+    
+    <!-- Tailwind CSS framework (utility-first styling) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<!-- 
+Body styling:
+- Dark background
+- Flexbox centering
+- Full screen height
+-->
+<body class="bg-gray-900 flex items-center justify-center min-h-screen">
+    
+    <div class="text-center">
+        <!-- Center all text content -->
+
+        <!-- Main header showing the banned user's name -->
+        <h1 class="text-4xl font-bold text-gray-200 mb-4">
+            Sorry {{ ban.user }}!
+        </h1>
+        
+
+        <!-- Sub-header showing when the ban ends -->
+        <h3 class="text-lg text-gray-450">
+            You are not allowed to visit this site until 
+            <span class="font-semibold text-gray-300">
+                {{ ban.end_date }}
+            </span>.
+        </h3>
+       
+        
+        <!-- Sub-header showing the reason for the ban -->
+        <h3 class="text-lg text-gray-500">
+            Reason: 
+            <span class="font-semibold text-gray-300">
+                {{ ban.reason }}
+            </span>.
+        </h3>
+    </div>
+
+</body>
+</html>
